@@ -1,4 +1,8 @@
 import * as React from 'react';
+import Alert from '@mui/material/Alert';
+import Button from '@mui/material/Button';
+import Stack from '@mui/material/Stack';
+import TextField from '@mui/material/TextField';
 
 interface Props {
   initialSentence: string;
@@ -25,26 +29,39 @@ export const BestSentenceForm = ({ initialSentence, onSave }: Props) => {
 
   return (
     <form onSubmit={handleSubmit}>
-      <label>
-        Mejor frase
-        <textarea
+      <Stack spacing={2} sx={{ mt: 3, maxWidth: 480 }}>
+        <TextField
+          id="best-sentence"
+          label="Mejor frase"
           value={sentence}
           disabled={saveStatus === 'saving'}
           onChange={(event) => {
             setSentence(event.target.value);
             setSaveStatus('idle');
           }}
+          multiline
+          minRows={3}
+          fullWidth
         />
-      </label>
 
-      <button type="submit" disabled={saveStatus === 'saving'}>
-        {saveStatus === 'saving' ? 'Guardando…' : 'Guardar frase'}
-      </button>
+        <Button
+          type="submit"
+          variant="contained"
+          disabled={saveStatus === 'saving'}
+          sx={{ alignSelf: 'flex-start' }}
+        >
+          {saveStatus === 'saving' ? 'Guardando…' : 'Guardar frase'}
+        </Button>
 
-      {saveStatus === 'saved' && <p role="status">Frase guardada.</p>}
-      {saveStatus === 'error' && (
-        <p role="alert">No se ha podido guardar la frase.</p>
-      )}
+        {saveStatus === 'saved' && (
+          <Alert severity="success" role="status">
+            Frase guardada.
+          </Alert>
+        )}
+        {saveStatus === 'error' && (
+          <Alert severity="error">No se ha podido guardar la frase.</Alert>
+        )}
+      </Stack>
     </form>
   );
 };
