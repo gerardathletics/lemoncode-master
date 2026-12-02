@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { useParams } from 'react-router-dom';
-import { getCharacter } from './api/character.api';
+import { getCharacter, saveBestSentence } from './api/character.api';
+import { BestSentenceForm } from './best-sentence-form.component';
 import type { CharacterDetailApi } from './api/character.api-model';
 
 export const CharacterContainer = () => {
@@ -57,6 +58,11 @@ export const CharacterContainer = () => {
       <img src={image} alt={name} width={300} height={300} />
       <p>Estado: {status}</p>
       <p>Especie: {species}</p>
+      <BestSentenceForm
+        key={id}
+        initialSentence={detail.character.bestSentence ?? ''}
+        onSave={(sentence) => saveBestSentence(id, sentence)}
+      />
     </article>
   );
 };

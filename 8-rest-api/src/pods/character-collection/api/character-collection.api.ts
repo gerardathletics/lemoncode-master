@@ -4,7 +4,7 @@ import type {
   CharacterSummaryApi,
 } from './character-collection.api-model';
 
-const url = 'https://rickandmortyapi.com/api/character';
+const url = '/api/character';
 
 export const getCharacterCollection = async (): Promise<
   CharacterSummaryApi[]

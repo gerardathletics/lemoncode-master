@@ -4,4 +4,5 @@ export interface CharacterDetailApi {
   image: string;
   status: string;
   species: string;
+  bestSentence?: string;
 }
