@@ -14,13 +14,28 @@ app.use(logger());
 
 app.use('/api/*', cors());
 
-app.get('/api/character', async (context) => {
+app.get('/api/character', (context) => {
+  const page = Number(context.req.query('page') ?? '1');
+
+  if (!Number.isSafeInteger(page) || page < 1) {
+    return context.json(
+      { error: 'La página debe ser un entero positivo.' },
+      400
+    );
+  }
+
+  const pageSize = 4;
+  const count = db.characters.length;
+  const start = (page - 1) * pageSize;
+
   const response: CharacterListResponse = {
     info: {
-      count: db.characters.length,
+      count,
+      pages: Math.ceil(count / pageSize),
     },
-    results: db.characters,
+    results: db.characters.slice(start, start + pageSize),
   };
+
   return context.json(response);
 });
 

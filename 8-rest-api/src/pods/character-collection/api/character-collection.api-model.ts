@@ -5,5 +5,9 @@ export interface CharacterSummaryApi {
 }
 
 export interface CharacterCollectionResponse {
+  info: {
+    count: number;
+    pages: number;
+  };
   results: CharacterSummaryApi[];
 }
