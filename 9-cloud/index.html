@@ -5,12 +5,84 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ejercicios del Máster Frontend</title>
+    <style>
+        :root {
+            color: #242a24;
+            background: #f5f4ed;
+            font-family: system-ui, sans-serif;
+            line-height: 1.5;
+        }
+
+        body {
+            margin: 0;
+        }
+
+        main {
+            max-width: 52rem;
+            margin-inline: auto;
+            padding: clamp(2.5rem, 8vw, 6rem) clamp(1.25rem, 5vw, 2.5rem);
+        }
+
+        h1 {
+            max-width: 16ch;
+            margin: 0;
+            font-family: Georgia, serif;
+            font-size: clamp(2.5rem, 7vw, 4.5rem);
+            font-weight: 400;
+            line-height: 1.05;
+            letter-spacing: -0.035em;
+        }
+
+        p {
+            margin: 1rem 0 2rem;
+            color: #4d594e;
+        }
+
+        ul {
+            display: grid;
+            gap: 0.75rem;
+            margin: 0;
+            padding: 1.25rem 0 0;
+            border-top: 1px solid #c9cfc2;
+        }
+
+        li {
+            list-style: none;
+        }
+
+        a {
+            display: block;
+            padding: 0.9rem 1rem;
+            border: 1px solid #d5dacd;
+            border-radius: 0.65rem;
+            background: #fffef9;
+            color: #215544;
+            font-weight: 600;
+            text-underline-offset: 0.2em;
+        }
+
+        a:hover {
+            border-color: #708b76;
+            background: #e9f0e5;
+        }
+
+        a:focus-visible {
+            outline: 2px solid #215544;
+            outline-offset: 3px;
+        }
+
+        @media (min-width: 40rem) {
+            ul {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+    </style>
 </head>
 
 <body>
     <main>
-        <h1>Ejercicios del Máster Frontend</h1>
-        <p>Selecciona un módulo para ver sus ejercicios en GitHub.</p>
+        <h1>Ejercicios del Máster Frontend Lemoncode</h1>
+        <p>Selecciona un módulo para ver los ejercicios en GitHub.</p>
 
         <ul>
             <li><a href="https://github.com/gerardathletics/lemoncode-master/tree/main/1-Layout">Layout</a></li>
